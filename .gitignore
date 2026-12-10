@@ -1,0 +1,9 @@
+.access-key
+.paired-devices.json
+.paired-devices.json.*
+*.log
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="STINK.MIXER">
+  <meta name="format-detection" content="telephone=no">
+  <title>STINK.MIXER</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <div class="login-panel">
+      <div class="login-brand">
+        <svg class="skull" viewBox="0 0 20 26" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M5 1h10v1h2v2h2v3h1v7h-2v3h-3v5h-2v-4h-2v5H9v-5H7v4H5v-5H2v-3H0V7h1V4h2V2h2z"/>
+            <path d="M2 20h1v4H2zM5 24h1v2H5zM15 23h1v3h-1zM18 19h1v4h-1z"/>
+          </g>
+          <g fill="#000">
+            <path d="M3 7h5v6H3zM12 7h5v6h-5zM9 12h2v3H9zM6 16h8v1H6zM8 17h1v2H8zM11 17h1v2h-1z"/>
+          </g>
+        </svg>
+        <div>
+          <div class="wordmark">STINK.MIXER</div>
+          <small>PAIR THIS DEVICE</small>
+        </div>
+      </div>
+      <label class="hint" for="key">ACCESS KEY</label>
+      <form id="login-form" autocomplete="off">
+        <input id="key" name="key" type="text" inputmode="text" autocapitalize="characters"
+               autocorrect="off" spellcheck="false" maxlength="12" placeholder="XXXXXXXX" required>
+        <button type="submit" class="connect">PAIR</button>
+      </form>
+      <p id="login-error" class="login-error" role="alert"></p>
+      <p class="pair-note">One-time pairing. This phone stays connected until revoked.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="top">
+      <div class="brand">
+        <svg class="skull" viewBox="0 0 20 26" aria-hidden="true">
+          <g fill="currentColor">
+            <path d="M5 1h10v1h2v2h2v3h1v7h-2v3h-3v5h-2v-4h-2v5H9v-5H7v4H5v-5H2v-3H0V7h1V4h2V2h2z"/>
+            <path d="M2 20h1v4H2zM5 24h1v2H5zM15 23h1v3h-1zM18 19h1v4h-1z"/>
+          </g>
+          <g fill="#000">
+            <path d="M3 7h5v6H3zM12 7h5v6h-5zM9 12h2v3H9zM6 16h8v1H6zM8 17h1v2H8zM11 17h1v2h-1z"/>
+          </g>
+        </svg>
+        <div class="brand-text">
+          <span class="wordmark">STINK.MIXER</span>
+          <small>REMOTE CONTROL</small>
+        </div>
+      </div>
+      <div class="head-right">
+        <button id="unity" class="unity" type="button"
+                aria-label="Hold to reset all application faders to 0 dB"
+                title="Hold to reset application faders to unity gain">
+          <span class="unity-fill" aria-hidden="true"></span>
+          <span class="unity-label"><b id="unity-top">0 dB</b><small id="unity-small">ALL</small></span>
+        </button>
+        <div class="host">
+          <span class="hostname">STINK.IO</span>
+          <span class="rule" aria-hidden="true"></span>
+          <span id="status" class="status" data-state="linking">
+            <i aria-hidden="true"></i><span id="status-text">LINKING</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="spotify" id="spotify" aria-label="Spotify transport">
+      <div class="art">
+        <img id="spotify-art" alt="Album artwork" hidden>
+        <span id="spotify-art-fallback" class="art-fallback" aria-hidden="true">♪</span>
+      </div>
+      <div class="sp-track">
+        <div id="spotify-title" class="sp-title">SPOTIFY OFFLINE</div>
+        <div class="sp-sub"><span class="sp-tag">SPOTIFY</span><span id="spotify-artist">OPEN SPOTIFY TO CONNECT</span></div>
+        <div id="spotify-progress-row" class="sp-progress-row" hidden>
+          <span id="spotify-elapsed" class="sp-time">0:00</span>
+          <div class="sp-bar"><i id="spotify-progress"></i></div>
+          <span id="spotify-total" class="sp-time">0:00</span>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="spotify-prev" class="tbtn" type="button" aria-label="Previous track" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM19 6l-9 6 9 6z"/></svg>
+        </button>
+        <button id="spotify-play" class="tbtn play" type="button" aria-label="Play" disabled>
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+        </button>
+        <button id="spotify-next" class="tbtn" type="button" aria-label="Next track" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 6l9 6-9 6z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <main id="mixer-view" class="desk">
+      <section class="group app-group">
+        <div class="group-head"><span>CHANNELS</span></div>
+        <div id="channels" class="channels" aria-label="Application channels"></div>
+      </section>
+      <section id="output-group" class="group out-group" hidden>
+        <div class="group-head"><span>OUTPUTS</span><span class="meta">PHYSICAL</span></div>
+        <div id="outputs" class="outputs" aria-label="Physical outputs"></div>
+      </section>
+    </main>
+
+    <main id="soundboard-view" class="desk sb-desk" hidden>
+      <section class="sb-main">
+        <div class="group-head"><span>SOUNDBOARD</span><span id="sb-status" class="meta">CONNECTING</span></div>
+        <div id="sb-pads" class="sb-pads" aria-label="Soundboard pads"></div>
+      </section>
+      <section id="sfx-side" class="sb-side" hidden>
+        <div class="group-head"><span>SFX</span><span class="meta">CH 6</span></div>
+        <div id="sfx-slot" class="sfx-slot"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <nav class="tabs" aria-label="Views">
+        <button id="tab-mixer" class="tab active" type="button" aria-pressed="true" aria-controls="mixer-view">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="6" width="2" height="5"/><rect x="5" y="2" width="2" height="9"/><rect x="9" y="4" width="2" height="7"/></g></svg>
+          MIXER
+        </button>
+        <button id="tab-soundboard" class="tab" type="button" aria-pressed="false" aria-controls="soundboard-view">
+          <svg viewBox="0 0 12 12" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></g></svg>
+          SOUNDBOARD
+        </button>
+      </nav>
+      <div class="foot-right">
+        <div id="out-ind" class="out-ind" aria-label="Physical outputs">
+          <span class="out-label">OUT</span>
+          <i id="out-v2">V2</i>
+          <i id="out-b2">B2</i>
+        </div>
+        <button id="sb-stop" class="stop-all" type="button" hidden>STOP ALL</button>
+      </div>
+    </footer>
+  </div>
+
+  <template id="pad-template">
+    <button class="sb-pad" type="button">
+      <span class="sb-art"><img alt=""></span>
+      <span class="sb-fallback" aria-hidden="true"></span>
+      <span class="sb-num"></span>
+      <span class="sb-name"></span>
+      <span class="sb-fill"></span>
+      <span class="sb-mark" aria-hidden="true"></span>
+    </button>
+  </template>
+
+  <template id="strip-template">
+    <div class="strip">
+      <div class="plaque"><span class="name"></span></div>
+      <div class="fader-wrap">
+        <div class="scale" aria-hidden="true">
+          <span class="s-12">+12</span>
+          <span class="s-0">0</span>
+          <span class="s-m12">-12</span>
+          <span class="s-m24">-24</span>
+          <span class="s-m36">-36</span>
+          <span class="s-m60">-60</span>
+        </div>
+        <div class="fader" role="slider" tabindex="0" aria-valuemin="-60" aria-valuemax="12">
+          <div class="track">
+            <div class="zero"></div>
+            <div class="cap"></div>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><div class="lit"></div></div>
+      </div>
+      <div class="readout"><span class="db"></span><span class="unit">dB</span></div>
+      <button class="mute" type="button" aria-pressed="false"><span class="mute-label">MUTE</span></button>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>

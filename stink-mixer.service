@@ -1,0 +1,18 @@
+[Unit]
+Description=STINK.MIXER remote control for BananaSplit
+Documentation=file://%h/Documents/STINK.MIXER/README.md
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Documents/STINK.MIXER
+ExecStart=/usr/bin/python3 -u stink-mixer.py --host 0.0.0.0
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=2
+NoNewPrivileges=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=default.target
